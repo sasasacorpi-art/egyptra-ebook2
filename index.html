@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123d2c">
+<meta name="description" content="المكتبة الإلكترونية — EGYPTRA">
+<title>EGYPTRA | المكتبة الإلكترونية</title>
+<link rel="icon" href="images/EGYPTRA LOGO.svg">
+<link href="https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/book.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+</head>
+<body class="book-page">
+<header class="book-top">
+  <a class="book-brand" href="index.html" aria-label="EGYPTRA">
+    <img src="images/EGYPTRA LOGO.svg" alt="EGYPTRA">
+    <span><b>EGYPTRA</b><small>المكتبة الإلكترونية</small></span>
+  </a>
+  <div class="book-actions" aria-label="أدوات عرض الكتاب">
+    <button id="zoomOut" class="icon-btn" aria-label="تصغير" title="تصغير"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l5 5M7.5 10.8h6.6"/></svg></button>
+    <span id="zoomValue" class="zoom-value">100%</span>
+    <button id="zoomIn" class="icon-btn" aria-label="تكبير" title="تكبير"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l5 5M7.5 10.8h6.6M10.8 7.5v6.6"/></svg></button>
+    <button id="fullscreen" class="tool-btn" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg><span>ملء الشاشة</span></button>
+    <button id="toggleToc" class="tool-btn toc-toggle" title="فهرس الصفحات"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>الفهرس</span></button>
+  </div>
+</header>
+
+<main class="book-wrap">
+  <section class="book-heading">
+    <div>
+      <div class="eyebrow"><span></span> KNOWLEDGE • AGRICULTURE • EGYPTRA</div>
+      <h1 id="bookTitle">دليل EGYPTRA</h1>
+      <p id="status" role="status">جارٍ تحميل الكتاب...</p>
+    </div>
+    <div class="page-count-wrap">
+      <span class="count-label">الصفحة الحالية</span>
+      <strong id="pageCount" dir="ltr">— / —</strong>
+    </div>
+  </section>
+
+  <div class="book-layout" id="bookLayout">
+    <aside class="book-sidebar" id="bookSidebar">
+      <div class="sidebar-heading"><div><span class="sidebar-kicker">NAVIGATION</span><h2>فهرس الصفحات</h2></div>
+        <button id="closeToc" class="icon-btn close-toc" aria-label="إغلاق الفهرس"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="book-muted">انتقل مباشرة إلى الصفحة التي تريدها.</p>
+      <label class="toc-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="tocSearch" type="search" placeholder="ابحث برقم الصفحة..." aria-label="ابحث في الصفحات"></label>
+      <div id="toc" class="toc"><div class="book-muted">جارٍ تجهيز الفهرس...</div></div>
+      <div class="sidebar-foot"><span class="status-dot"></span> قارئ EGYPTRA الإلكتروني</div>
+    </aside>
+
+    <section class="book-reader" aria-label="عارض الكتاب">
+      <div class="reader-toolbar">
+        <span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg> وضع القراءة</span>
+        <span class="reader-tip">اسحب الصفحة أو استخدم الأسهم للتنقل</span>
+      </div>
+      <div class="book-stage">
+        <button id="prevPage" class="nav-arrow" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+        <div id="bookHost" class="book-host"><div class="loading-card"><span class="loader"></span><b>جارٍ فتح الكتاب...</b></div></div>
+        <button id="nextPage" class="nav-arrow" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="bottom-controls">
+        <button id="prevBottom" class="step-btn"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg><span>السابق</span></button>
+        <div class="range-wrap"><input id="pageSlider" type="range" min="1" max="1" value="1" aria-label="رقم الصفحة"><div class="range-labels"><span>البداية</span><span>النهاية</span></div></div>
+        <button id="nextBottom" class="step-btn"><span>التالي</span><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="mobile-hint">على الهاتف، اسحب الصفحة يمينًا أو يسارًا للتقليب.</p>
+    </section>
+  </div>
+</main>
+<footer class="book-footer"><span>© <span id="year"></span> EGYPTRA</span><span>جميع الحقوق محفوظة</span></footer>
+<div class="toc-backdrop" id="tocBackdrop"></div>
+<script src="js/book.js"></script>
+</body>
+</html>
